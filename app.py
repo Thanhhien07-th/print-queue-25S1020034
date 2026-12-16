@@ -16,7 +16,11 @@ def gui_lenh_in(ma_sv, so_trang):
  
  
 def xem_hang_doi(): 
-    pass 
+    tong_trang = 0
+    for idx, lenh in enumerate(hang_doi, start=1):
+        print(f"{idx}. SV: {lenh['ma_sv']} - Số trang: {lenh['so_trang']}")
+        tong_trang += lenh["so_trang"]
+    return tong_trang
  
  
 def in_tiep(): 
@@ -25,6 +29,6 @@ def in_tiep():
  
 if __name__ == "__main__": 
     print("Hàng đợi in phòng máy")
-    print(gui_lenh_in("SV01", 5))   # True
-    print(gui_lenh_in("SV01", 3))   # False (đang có lệnh chờ)
-    print(gui_lenh_in("SV02", 25))  # False (vượt TRANG_TOI_DA)
+    gui_lenh_in("SV01", 5)
+    gui_lenh_in("SV02", 10)
+    print("Tổng số trang chờ:", xem_hang_doi())
