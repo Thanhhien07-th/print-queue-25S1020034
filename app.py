@@ -24,7 +24,17 @@ def xem_hang_doi():
  
  
 def in_tiep(): 
-    pass 
+    global giay_con
+    if not hang_doi:
+        return -1
+    lenh_dau = hang_doi[0]
+    so_trang = lenh_dau["so_trang"]
+    if so_trang > giay_con:
+        return -1
+    hang_doi.pop(0)
+    giay_con -= so_trang
+    print(f"Đang in cho {lenh_dau['ma_sv']} ({so_trang} trang)")
+    return so_trang * GIA_TRANG
  
  
 if __name__ == "__main__": 
