@@ -41,4 +41,6 @@ if __name__ == "__main__":
     print("Hàng đợi in phòng máy")
     gui_lenh_in("SV01", 5)
     gui_lenh_in("SV02", 10)
+    print("Tiền in:", in_tiep())
+    print("Giấy còn:", giay_con)
     print("Tổng số trang chờ:", xem_hang_doi())
